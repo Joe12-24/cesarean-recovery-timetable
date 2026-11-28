@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>剖宫产康复时间表 · 11月24日手术</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f2ec; --card:#ffffff; --card2:#eef3ef; --ink:#22271f; --muted:#5c665a;
+    --line:#ddd8cb; --pine:#1e4d3e; --pine-soft:#dcebe2; --terra:#c05f33; --terra-soft:#fbe9dd;
+    --amber:#9a6b12; --amber-soft:#fdf0d3; --red:#b3261e; --red-soft:#fdeceb;
+    --blue:#2b5f7a; --blue-soft:#e2eef4;
+    --shadow:0 1px 3px rgba(30,50,40,.08), 0 8px 24px rgba(30,50,40,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141816; --card:#1e2420; --card2:#232b26; --ink:#eceee9; --muted:#a7b0a3;
+      --line:#39423b; --pine:#7fc7a8; --pine-soft:#22392f; --terra:#eda27c; --terra-soft:#3d2b21;
+      --amber:#e8c268; --amber-soft:#38301c; --red:#f0928a; --red-soft:#3d2220;
+      --blue:#8ec3dc; --blue-soft:#22333d;
+      --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;font-size:16px}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+  .wrap{max-width:960px;margin:0 auto;padding:20px 16px 64px}
+  h1,h2,h3{font-family:"Noto Serif SC",serif;line-height:1.3;margin:0}
+  h1{font-size:clamp(28px,6vw,40px);font-weight:900;letter-spacing:.02em}
+  h2{font-size:clamp(21px,4.5vw,26px);font-weight:700;margin-bottom:6px}
+  h3{font-size:17px;font-weight:700}
+  p{margin:0}
+  .lead{color:var(--muted);margin-top:10px;font-size:15.5px;max-width:42em}
+  /* status strip */
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 8px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+  .stat .k{font-size:12.5px;color:var(--muted);letter-spacing:.06em}
+  .stat .v{font-family:"Noto Serif SC",serif;font-size:20px;font-weight:700;margin-top:2px}
+  .stat .s{font-size:13px;color:var(--muted)}
+  .stat.now{border-color:var(--pine);background:var(--pine-soft)}
+  @media (max-width:560px){.strip{grid-template-columns:1fr 1fr}.stat.now{grid-column:1/-1;order:-1}}
+  /* today card */
+  .today{background:var(--pine);color:#f2f7f3;border-radius:18px;padding:22px;margin:16px 0 8px}
+  @media (prefers-color-scheme: dark){.today{background:#22392f;color:#e6f2ea}}
+  .today h2{color:inherit}
+  .today .tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 12px;font-size:13px;margin-bottom:10px}
+  .today-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin-top:14px}
+  @media (max-width:640px){.today-grid{grid-template-columns:1fr}}
+  .today-grid h3{font-size:15px;margin-bottom:4px;color:#ffd9a8}
+  @media (prefers-color-scheme: dark){.today-grid h3{color:#e8c268}}
+  .today-grid ul{margin:0;padding-left:1.15em;font-size:14.5px}
+  .today-grid li{margin:3px 0}
+  /* nav pills */
+  .nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px;display:flex;gap:8px;flex-wrap:wrap}
+  .nav a{display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}
+  .nav a:active{background:var(--pine-soft)}
+  section{margin-top:36px}
+  .sec-note{color:var(--muted);font-size:14.5px;margin-bottom:14px;max-width:44em}
+  /* timeline */
+  .phase{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;margin-bottom:12px;box-shadow:var(--shadow);position:relative}
+  .phase.current{border:2px solid var(--pine)}
+  .phase-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:8px}
+  .phase-head .dates{font-weight:700;color:var(--terra);font-size:14.5px;white-space:nowrap}
+  .phase-head h3{font-size:18px}
+  .badge{font-size:12px;font-weight:700;background:var(--terra);color:#fff;border-radius:999px;padding:2px 10px}
+  @media (prefers-color-scheme: dark){.badge{color:#1c130c}}
+  .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px 20px;font-size:14.5px}
+  @media (max-width:720px){.cols{grid-template-columns:1fr}}
+  .cols .col h4{margin:8px 0 4px;font-size:13px;letter-spacing:.05em;color:var(--pine)}
+  .cols ul{margin:0;padding-left:1.15em}
+  .cols li{margin:2.5px 0}
+  /* sleep cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media (max-width:820px){.cards{grid-template-columns:1fr}}
+  .scard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+  .scard .fig{display:flex;justify-content:center;padding:6px 0 10px}
+  .scard h3{margin-bottom:6px}
+  .scard p,.scard li{font-size:14.5px}
+  .scard ul{margin:6px 0 0;padding-left:1.15em}
+  .scard .best{display:inline-block;font-size:12.5px;font-weight:700;color:var(--pine);background:var(--pine-soft);border-radius:6px;padding:1px 8px;margin-bottom:8px}
+  .steps{background:var(--card2);border-radius:16px;padding:18px;margin-top:12px}
+  .steps ol{margin:8px 0 0;padding-left:1.4em;font-size:15px}
+  .steps li{margin:5px 0}
+  .steps b{color:var(--pine)}
+  /* tables */
+  .tbl{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+  .tbl th,.tbl td{padding:12px 14px;text-align:left;vertical-align:top;font-size:14.5px;border-bottom:1px solid var(--line)}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl thead th{background:var(--card2);font-size:13px;letter-spacing:.05em;color:var(--pine)}
+  .tbl td:first-child{font-weight:700;white-space:nowrap}
+  @media (max-width:640px){
+    .tbl thead{display:none}
+    .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+    .tbl tr{border-bottom:1px solid var(--line);padding:8px 0}
+    .tbl tr:last-child{border-bottom:none}
+    .tbl td{border-bottom:none;padding:4px 14px}
+    .tbl td:first-child{font-size:16px;padding-top:8px}
+    .tbl td::before{content:attr(data-k);display:block;font-size:12px;color:var(--muted);letter-spacing:.05em}
+    .tbl td:first-child::before{display:none}
+  }
+  .heat{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;margin-right:6px}
+  .heat.cold{background:var(--blue-soft);color:var(--blue)}
+  .heat.warm{background:var(--terra-soft);color:var(--terra)}
+  .heat.none{background:var(--card2);color:var(--muted)}
+  /* day schedule */
+  .day{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media (max-width:720px){.day{grid-template-columns:1fr}}
+  .slot{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+  .slot .t{font-weight:700;color:var(--terra);font-size:14px}
+  .slot p{font-size:14.5px;margin-top:2px}
+  /* red flags */
+  .alert{background:var(--red-soft);border:1px solid var(--red);border-radius:16px;padding:18px}
+  .alert h2{color:var(--red)}
+  .alert ul{margin:8px 0 0;padding-left:1.2em;font-size:15px;columns:2;column-gap:32px}
+  @media (max-width:640px){.alert ul{columns:1}}
+  .alert li{margin:4px 0;break-inside:avoid}
+  /* checklist */
+  .check{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+  @media (max-width:640px){.check{grid-template-columns:1fr}}
+  .check li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 40px;position:relative;font-size:14.5px}
+  .check li::before{content:"○";position:absolute;left:14px;top:9px;color:var(--pine);font-size:16px}
+  footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13.5px}
+  .src{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>剖宫产康复时间表</h1>
+    <p class="lead">婷婷 · 2026年11月24日剖宫产（先试产约9小时后转剖，恢复会比计划剖稍慢一点，属正常）。这一页把<strong>怎么睡、怎么恢复、痛了怎么办</strong>按天排好，家里人照着对就行，不用每次现查。</p>
+    <div class="strip">
+      <div class="stat"><div class="k">手术日</div><div class="v">11月24日</div><div class="s">周二 · 剖宫产</div></div>
+      <div class="stat now"><div class="k">今天</div><div class="v" id="todayV">11月29日 · 术后第5天</div><div class="s" id="todayS">第一周后半段：能自翻身、痛感逐日减轻</div></div>
+      <div class="stat"><div class="k">42天复查</div><div class="v">2027年1月5日</div><div class="s">周二 · 产后42天门诊</div></div>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <a href="#timeline">总时间表</a>
+    <a href="#sleep">怎么睡觉</a>
+    <a href="#pain">疼痛处理</a>
+    <a href="#day">一天怎么过</a>
+    <a href="#redflag">危险信号</a>
+    <a href="#review">42天复查</a>
+  </nav>
+
+  <!-- TODAY -->
+  <div class="today" id="todayCard">
+    <span class="tag" id="todayTag">现在 · 术后第 4–7 天（11/28–12/1）</span>
+    <h2>今天这一阶段，只抓四件事</h2>
+    <div class="today-grid">
+      <div>
+        <h3>翻身起床</h3>
+        <ul>
+          <li>应该能自己用「滚木式」翻身了：抱枕压刀口，肩和胯一起滚</li>
+          <li>翻身痛 3–4 分、一天比一天轻 = 正常；完全翻不了或突然加重 = 不正常</li>
+        </ul>
+      </div>
+      <div>
+        <h3>涨奶</h3>
+        <ul>
+          <li>正处生理性涨奶高峰尾巴：优先让饭团吸，其次吸奶器</li>
+          <li>半躺 30–45° 吸，每边 10–15 分钟，<strong>吸到软就停，不吸空</strong></li>
+          <li>吸完冷敷 10–15 分钟消肿；每 2–3 小时排一次，夜里最长不超 4 小时</li>
+        </ul>
+      </div>
+      <div>
+        <h3>腰疼</h3>
+        <ul>
+          <li>多半是喂奶弯腰 + 躺太久 + 宫缩牵扯，不是腰坏了</li>
+          <li>腰可以热敷 15–20 分钟；喂奶把娃垫高到胸口，别弯腰够娃</li>
+          <li>下地慢走几分钟，是最好的止腰痛药</li>
+        </ul>
+      </div>
+      <div>
+        <h3>止痛药</h3>
+        <ul>
+          <li>按出院医嘱<strong>按时</strong>吃，别等痛到顶峰再吃、别硬扛</li>
+          <li>硬扛会不敢动、不敢喂，反而堵奶、恢复慢</li>
+          <li>不自己叠加加量、不混吃其他止痛药</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <section id="timeline">
+    <h2>总时间表：从手术日到 42 天</h2>
+    <p class="sec-note">天数从 11 月 24 日手术当天算第 0 天。每个阶段看三列：<strong>身体在发生什么、该做什么、什么不能做</strong>。进度因人而异，慢一两天不慌，看趋势——一天比一天好就是对的。</p>
+
+    <div class="phase">
+      <div class="phase-head"><span class="dates">11/24–11/25 · 第 0–1 天</span><h3>住院 · 麻醉恢复期</h3></div>
+      <div class="cols">
+        <div class="col"><h4>身体</h4><ul><li>麻醉消退，刀口痛、宫缩痛最明显</li><li>术后 6 小时后可帮扶翻身</li><li>排气后才能正常进食</li></ul></div>
+        <div class="col"><h4>该做</h4><ul><li>去枕平躺 6 小时后垫枕</li><li>家属帮忙翻身、活动脚踝防血栓</li><li>尽早让宝宝吸吮开奶</li></ul></div>
+        <div class="col"><h4>别做</h4><ul><li>不自己硬起身</li><li>未排气不吃胀气食物（牛奶、豆类、甜食）</li></ul></div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head"><span class="dates">11/26–11/27 · 第 2–3 天</span><h3>下床与开奶期</h3></div>
+      <div class="cols">
+        <div class="col"><h4>身体</h4><ul><li>拔尿管后自己排尿</li><li>乳汁开始大量分泌，涨奶启动</li><li>恶露量多、色鲜红</li></ul></div>
+        <div class="col"><h4>该做</h4><ul><li>每天下床走几次，从床边到走廊慢慢加</li><li>学滚木式翻身和侧起坐起</li><li>刀口保持干燥，观察有无渗液</li></ul></div>
+        <div class="col"><h4>别做</h4><ul><li>不长时间卧床不动</li><li>涨奶不暴力揉推乳房</li></ul></div>
+      </div>
+    </div>
+
+    <div class="phase current">
+      <div class="phase-head"><span class="dates">11/28–12/1 · 第 4–7 天</span><h3>回家第一周 · 涨奶高峰</h3><span class="badge">现在在这里</span></div>
+      <div class="cols">
+        <div class="col"><h4>身体</h4><ul><li>生理性涨奶最硬的 24–48 小时在这段</li><li>能自己翻身、侧起，痛 3–4 分逐日减轻</li><li>腰背酸痛常见（姿势代偿 + 宫缩）</li><li>恶露仍偏红、量渐少</li></ul></div>
+        <div class="col"><h4>该做</h4><ul><li>娃睡她就睡，夜里喂奶后立刻补觉</li><li>每天下地慢走多次，屋里走即可</li><li>吸奶吸到软 + 冷敷；止痛药按医嘱按时吃</li><li>收腹带白天活动时松松戴，躺下解开</li></ul></div>
+        <div class="col"><h4>别做</h4><ul><li>不提重物（比娃重的都不提）</li><li>不弯腰抱娃、不久坐低头</li><li>不洗盆浴，淋浴避开刀口或贴防水贴</li></ul></div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head"><span class="dates">12/2–12/8 · 第 2 周</span><h3>疼痛明显退潮期</h3></div>
+      <div class="cols">
+        <div class="col"><h4>身体</h4><ul><li>翻身、起床痛感明显下降</li><li>咳嗽、大笑扯痛还会持续</li><li>奶量供需开始平衡，涨奶缓解</li><li>恶露变褐色、量减少</li></ul></div>
+        <div class="col"><h4>该做</h4><ul><li>散步加到每天 20–30 分钟，可分次</li><li>开始腹式呼吸、凯格尔（盆底）轻练习</li><li>侧躺亲喂熟练后，夜里少起身</li></ul></div>
+        <div class="col"><h4>别做</h4><ul><li>不做卷腹、平板支撑等腹压动作</li><li>不开车、不爬高取物</li></ul></div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head"><span class="dates">12/9–12/22 · 第 3–4 周</span><h3>体力回升期</h3></div>
+      <div class="cols">
+        <div class="col"><h4>身体</h4><ul><li>翻身基本不痛，日常活动接近正常</li><li>刀口表面愈合，内部仍在长</li><li>恶露变淡黄/白色</li><li>容易「觉得好了」而过劳，次日反弹</li></ul></div>
+        <div class="col"><h4>该做</h4><ul><li>可以短时出门散步、晒太阳</li><li>轻声哼歌、听播客等娱乐可逐步加量</li><li>睡眠仍优先：夜里喂奶分工，攒整觉</li></ul></div>
+        <div class="col"><h4>别做</h4><ul><li>不同房、不盆浴（等 42 天复查确认）</li><li>不熬夜追剧、不长时间抱娃站立</li></ul></div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head"><span class="dates">12/23–1/5 · 第 5–6 周</span><h3>收官与复查期</h3></div>
+      <div class="cols">
+        <div class="col"><h4>身体</h4><ul><li>子宫基本复旧，恶露应已干净或近尾声</li><li>刀口内部愈合接近完成（完全长实需更久）</li></ul></div>
+        <div class="col"><h4>该做</h4><ul><li>1 月 5 日前后做产后 42 天复查（见页末清单）</li><li>复查通过后再逐步恢复运动强度</li><li>和医生确认避孕方式</li></ul></div>
+        <div class="col"><h4>别做</h4><ul><li>复查前不做高强度运动、不游泳</li><li>恶露反复变红/有异味要提前就诊，不等复查</li></ul></div>
+      </div>
+    </div>
+    <p class="src">42 天后：复查无异常才算「出月子」毕业；刀口深层和腹直肌恢复要 3–6 个月，运动从散步、产后康复操循序渐进，别直接上孕前强度。</p>
+  </section>
+
+  <!-- SLEEP -->
+  <section id="sleep">
+    <h2>怎么睡觉：三种姿势 + 起身手法</h2>
+    <p class="sec-note">原则只有三条：<strong>不压刀口、不拧腰、能随时起夜喂奶</strong>。没有「必须平躺 42 天」这回事，侧躺完全可以，怎么舒服怎么换，同一个姿势别超过 2 小时。</p>
+
+    <div class="cards">
+      <div class="scard">
+        <div class="fig" aria-hidden="true">
+          <svg width="210" height="86" viewBox="0 0 210 86"><rect x="6" y="58" width="198" height="10" rx="5" fill="#9db8a8"/><rect x="14" y="44" width="44" height="14" rx="7" fill="#e8c268"/><rect x="66" y="50" width="120" height="9" rx="4.5" fill="#c05f33" opacity=".75"/><rect x="98" y="38" width="52" height="12" rx="6" fill="#f0d9a8"/><text x="105" y="30" font-size="11" fill="currentColor">膝下垫枕</text></svg>
+        </div>
+        <span class="best">白天休息 · 喂奶后回血</span>
+        <h3>半躺仰卧（30–45°）</h3>
+        <p>背后垫 2–3 个枕头半靠，膝盖下再垫一个枕头。</p>
+        <ul>
+          <li>腰立刻松下来，刀口不受压</li>
+          <li>吸奶器就用这个姿势：平躺吸不出、贴不严</li>
+          <li>喝水喝酸奶也半靠着，喝完坐一会儿再躺平，防反酸</li>
+        </ul>
+      </div>
+      <div class="scard">
+        <div class="fig" aria-hidden="true">
+          <svg width="210" height="86" viewBox="0 0 210 86"><rect x="6" y="58" width="198" height="10" rx="5" fill="#9db8a8"/><rect x="16" y="40" width="40" height="16" rx="8" fill="#e8c268"/><rect x="62" y="46" width="105" height="11" rx="5.5" fill="#c05f33" opacity=".75"/><rect x="112" y="30" width="15" height="30" rx="7" fill="#f0d9a8"/><text x="86" y="22" font-size="11" fill="currentColor">双腿夹枕 · 背后塞枕</text></svg>
+        </div>
+        <span class="best">夜里整觉 · 首选睡姿</span>
+        <h3>侧躺（左右轮换）</h3>
+        <p>两腿之间夹一个枕头，后背再塞一个枕头顶住。</p>
+        <ul>
+          <li>不用自己绷劲维持姿势，腰和胯最省力</li>
+          <li>刀口朝上那侧不受压；压到的一侧垫软些</li>
+          <li>侧躺适合亲喂，喂完直接睡回</li>
+        </ul>
+      </div>
+      <div class="scard">
+        <div class="fig" aria-hidden="true">
+          <svg width="210" height="86" viewBox="0 0 210 86"><rect x="6" y="58" width="198" height="10" rx="5" fill="#9db8a8"/><rect x="14" y="44" width="44" height="14" rx="7" fill="#e8c268"/><rect x="64" y="51" width="128" height="8" rx="4" fill="#c05f33" opacity=".75"/><ellipse cx="118" cy="42" rx="17" ry="9" fill="#f0d9a8"/><text x="88" y="26" font-size="11" fill="currentColor">抱枕压刀口</text></svg>
+        </div>
+        <span class="best">伤口敏感时 · 短时用</span>
+        <h3>平躺 + 抱枕护刀口</h3>
+        <p>平躺时把一个薄枕/抱枕轻压在刀口上。</p>
+        <ul>
+          <li>咳嗽、打喷嚏、笑之前先抱紧，能减大半扯痛</li>
+          <li>平躺久了腰会空：腰下塞条卷起的小毛巾</li>
+          <li>别整夜只平躺，容易腰僵、恶露排出慢</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="steps">
+      <h3>起床四步：滚木式（这周最重要的一项技能）</h3>
+      <ol>
+        <li><b>屈膝抱枕</b> —— 双脚踩床屈膝，双手抱枕压住刀口。</li>
+        <li><b>整根滚</b> —— 肩和胯同时往一侧滚，像一根木头，绝不先扭腰。</li>
+        <li><b>垂腿推起</b> —— 侧躺稳住，小腿垂下床边，上面的手推床，顺势坐起。</li>
+        <li><b>坐稳再站</b> —— 床边坐 30 秒不头晕，再扶着站起来。下床反过来同理。</li>
+      </ol>
+      <p style="font-size:14.5px;margin-top:10px">家属帮忙时：站在她要去的那一侧，扶肩和胯送一把力，<strong>不要拉她的胳膊</strong>。用力时让她呼气，别憋气。</p>
+    </div>
+
+    <div class="steps" style="margin-top:12px">
+      <h3>夜里房间设置（配合睡觉）</h3>
+      <ol>
+        <li><b>温度 24–25℃</b> —— 油汀守夜为主：离床 1.5–2 米、中档保温、无风无声；空调只负责快速提温，设 25℃、最低风、导风板朝上，绝不对床直吹。</li>
+        <li><b>湿度 45–50%</b> —— 加湿器别对着人直吹。</li>
+        <li><b>床边三件套</b> —— 温水、冷敷袋（冰箱备好）、哺乳枕放手边，起夜不用弯腰找东西。</li>
+        <li><b>喂奶不弯腰</b> —— 把饭团垫高到胸口高度，后背垫实、脚踩稳，腰疼一半是省在这里的。</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PAIN -->
+  <section id="pain">
+    <h2>疼痛处理总表：哪种痛、怎么办</h2>
+    <p class="sec-note">先分清是哪种痛再处理——<strong>胸冷敷、腰热敷，别搞反</strong>。止痛药只按出院医嘱吃哺乳期已筛过的药，不自行加量、不混药；痛到睡不着不是「忍忍就好」，硬扛会拖慢全部恢复。</p>
+
+    <table class="tbl">
+      <thead><tr><th style="width:15%">疼痛</th><th style="width:27%">正常表现</th><th style="width:38%">处理办法</th><th style="width:20%">冷 / 热</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>刀口痛</td>
+          <td data-k="正常表现">翻身、起身、咳嗽时扯痛；第 5–7 天约 3–4 分，逐日减轻；2 周内基本退场</td>
+          <td data-k="处理办法">抱枕压刀口再用力；滚木式起身；收腹带白天松托；止痛药按医嘱按时吃；保持刀口干燥</td>
+          <td data-k="冷 / 热"><span class="heat none">都不用</span>刀口不敷任何东西</td>
+        </tr>
+        <tr>
+          <td>宫缩痛</td>
+          <td data-k="正常表现">喂奶时一阵阵小腹坠痛（催产素促子宫复旧），经产/哺乳时更明显，约 1 周内消退</td>
+          <td data-k="处理办法">喂奶前排尿；小腹可温敷；深呼吸熬过一阵（每阵约 1 分钟）；痛得厉害照样可按医嘱吃止痛药</td>
+          <td data-k="冷 / 热"><span class="heat warm">热敷</span>小腹温敷可</td>
+        </tr>
+        <tr>
+          <td>腰背痛</td>
+          <td data-k="正常表现">腰两侧肌肉酸胀，久躺、弯腰喂奶后加重；麻醉针眼处可青痛几天</td>
+          <td data-k="处理办法">热敷腰两侧 15–20 分钟；家属轻揉两侧肌肉（避开脊柱正中和针眼）；侧躺夹枕、半躺膝下垫枕；每天下地慢走；喂奶垫高宝宝</td>
+          <td data-k="冷 / 热"><span class="heat warm">热敷</span>别按针眼那一点</td>
+        </tr>
+        <tr>
+          <td>涨奶痛</td>
+          <td data-k="正常表现">产后第 3–5 天双侧均匀胀硬、发亮，一般 24–48 小时达峰后回落</td>
+          <td data-k="处理办法">优先亲喂，其次吸奶器半躺吸到软（每边 10–15 分钟）；吸前温敷 2–3 分钟助下奶即可；每 2–3 小时排一次；穿宽松哺乳内衣</td>
+          <td data-k="冷 / 热"><span class="heat cold">冷敷</span>吸完冷敷 10–15 分钟是关键；忌暴力揉推</td>
+        </tr>
+        <tr>
+          <td>胀气痛</td>
+          <td data-k="正常表现">术后肠道恢复期肚子胀、放屁后缓解，活动后明显好转</td>
+          <td data-k="处理办法">多下床走动是最有效的；少量多餐；少吃牛奶、豆类、甜食等产气食物；酸奶可常温少量喝助肠道</td>
+          <td data-k="冷 / 热"><span class="heat warm">热敷</span>腹部温敷 + 走动</td>
+        </tr>
+        <tr>
+          <td>肩颈痛 / 头痛</td>
+          <td data-k="正常表现">低头喂奶、半躺姿势不良致肩颈僵；空调风直吹后更明显</td>
+          <td data-k="处理办法">喂奶垫高宝宝、后背垫实；肩颈热敷；风口不对人。<strong>若一坐起就剧烈头痛、躺下缓解，是麻醉后头痛，必须联系医生</strong></td>
+          <td data-k="冷 / 热"><span class="heat warm">热敷</span>肩颈可用</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="src">用药提醒：出院带药吃完后仍需要止痛，先看一眼出院小结的药名再买同款或问产科，不要自己换品种混吃；哺乳期用药以医生/药师确认为准。</p>
+  </section>
+
+  <!-- DAY -->
+  <section id="day">
+    <h2>一天怎么过（第 1–2 周示例）</h2>
+    <p class="sec-note">不用严格对表，节奏就一条主线：<strong>跟着饭团的 2–3 小时喂养周期走，娃睡她睡，醒着的时间一半躺、一半走。</strong></p>
+    <div class="day">
+      <div class="slot"><div class="t">起床后</div><p>滚木式起身 → 排尿、称一下恶露量感 → 温水洗漱 → 早餐（有蛋白：蛋/奶/肉粥）。</p></div>
+      <div class="slot"><div class="t">上午</div><p>喂奶/吸奶后冷敷胸；屋里慢走 5–10 分钟 ×2 次；窗边晒太阳 10–15 分钟；小睡一觉。</p></div>
+      <div class="slot"><div class="t">午后</div><p>午睡 1–1.5 小时（和娃同步）；醒后走动 + 腹式呼吸几组；听一集播客放松，单次不超 40 分钟。</p></div>
+      <div class="slot"><div class="t">傍晚</div><p>淋浴（避刀口或贴防水贴，水温别太高）；腰热敷 15 分钟；家人接手抱娃，她单独吃顿安稳晚饭。</p></div>
+      <div class="slot"><div class="t">夜里</div><p>喂奶/吸奶间隔最长不超 4 小时（防涨奶堵奶）；侧躺亲喂或半躺吸奶，喂完立刻睡，不看手机追更。</p></div>
+      <div class="slot"><div class="t">全天散点</div><p>喝水 1.5–2L；每 2 小时换一次姿势；咳嗽抱枕；情绪低落、想哭很常见，持续整天闷闷不乐超过两周要和医生说。</p></div>
+    </div>
+  </section>
+
+  <!-- RED FLAGS -->
+  <section id="redflag">
+    <div class="alert">
+      <h2>出现这些，别等、别忍：直接联系产科或去急诊</h2>
+      <ul>
+        <li>发烧 ≥ 38℃、发冷、浑身酸痛像感冒</li>
+        <li>一侧乳房出现红、热、楔形的痛块，和另一边明显不同</li>
+        <li>涨奶按「吸到软 + 冷敷」处理到次日中午仍不软、硬块不退</li>
+        <li>刀口红肿、渗液、裂开、有臭味</li>
+        <li>恶露突然变多（1 小时湿透一片卫生巾）、有大血块或臭味</li>
+        <li>疼痛一天比一天重，而不是一天比一天轻</li>
+        <li>腰痛伴腿麻、腿无力，或大小便费劲/控制不住</li>
+        <li>一坐起就剧烈头痛、躺下才缓解</li>
+        <li>小腿肿痛、胸闷气短（血栓信号，立即就医）</li>
+        <li>乳头破裂出血、奶中有脓或血、痛到完全无法喂/吸</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- REVIEW -->
+  <section id="review">
+    <h2>42 天复查带什么、查什么（2027年1月5日 · 周二）</h2>
+    <p class="sec-note">提前一周在郑大一附院东院区产科挂号（以医院实际放号为准）。复查通过，才正式从康复期毕业。</p>
+    <ul class="check">
+      <li>妈妈：刀口与子宫复旧检查（妇科检查 + 必要时 B 超）</li>
+      <li>妈妈：盆底功能评估，决定是否做盆底康复</li>
+      <li>妈妈：血压、血常规等基础复查（以医生开单为准）</li>
+      <li>妈妈：问清何时可恢复运动、同房与避孕方式</li>
+      <li>妈妈：情绪状态如实说，产后抑郁筛查别硬撑</li>
+      <li>宝宝：42 天体检（身高体重、黄疸、髋关节等）可同日安排</li>
+      <li>带齐：出院小结、分娩记录、医保卡/就诊卡</li>
+      <li>提前把这 6 周的问题列成清单，现场一次问完</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>本页是家庭照护参考，依据剖宫产术后常规康复进程整理，不替代产科医生的个体医嘱；用药、伤口和哺乳问题以出院小结和主治医生意见为准，出现上方危险信号请直接就医。手术日 2026-11-24，今天的阶段标记会按打开页面的日期自动更新。</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var start = new Date(2026,10,24); // 11月24日手术日 = 第0天
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var day = Math.round((today - start)/86400000);
+  var v = document.getElementById('todayV');
+  var s = document.getElementById('todayS');
+  var tag = document.getElementById('todayTag');
+  var label = now.getFullYear()===2026 && now.getMonth()===10 && now.getDate()===29 ? null : null;
+  var dateStr = (now.getMonth()+1) + '月' + now.getDate() + '日';
+  if (day >= 0 && day <= 60) {
+    v.textContent = dateStr + ' · 术后第' + day + '天';
+    var stage, note;
+    if (day <= 1){ stage='第 0–1 天 · 住院恢复期'; note='住院期：帮扶翻身、尽早开奶'; }
+    else if (day <= 3){ stage='第 2–3 天 · 下床与开奶期'; note='下床走动、涨奶启动'; }
+    else if (day <= 7){ stage='第 4–7 天 · 回家第一周'; note='涨奶高峰：能自翻身、痛感逐日减轻'; }
+    else if (day <= 14){ stage='第 2 周 · 疼痛退潮期'; note='翻身起床明显变轻，散步加量'; }
+    else if (day <= 28){ stage='第 3–4 周 · 体力回升期'; note='接近日常，防过劳反弹'; }
+    else if (day <= 42){ stage='第 5–6 周 · 收官复查期'; note='准备 42 天复查（1月5日）'; }
+    else { stage='42 天复查之后'; note='复查通过后逐步恢复运动强度'; }
+    s.textContent = stage;
+    tag.textContent = '现在 · ' + stage;
+  } else if (day < 0) {
+    v.textContent = dateStr + ' · 手术前';
+    s.textContent = '手术日：11月24日';
+  }
+})();
+</script>
+</body>
+</html>
