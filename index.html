@@ -124,6 +124,41 @@
   @media (max-width:640px){.check{grid-template-columns:1fr}}
   .check li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 40px;position:relative;font-size:14.5px}
   .check li::before{content:"○";position:absolute;left:14px;top:9px;color:var(--pine);font-size:16px}
+
+  /* ported sections (from fantuan-birth, adapted to this palette) */
+  .ported .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+  .ported .card-red{background:var(--red-soft);border-color:var(--red)}
+  .ported .card-amber{background:var(--amber-soft);border-color:var(--amber)}
+  .ported .card-green{background:var(--pine-soft);border-color:var(--pine)}
+  .ported .card-pink{background:var(--terra-soft);border-color:var(--terra)}
+  .ported .card-blue{background:var(--blue-soft);border-color:var(--blue)}
+  .ported .c-title{font-family:"Noto Serif SC",serif;font-size:17px;font-weight:700;margin-bottom:6px}
+  .ported .c-small{font-size:13px;color:var(--muted)}
+  .ported .big{font-size:17px;font-weight:700}
+  .ported .row{display:flex;gap:8px;align-items:flex-start;margin:7px 0}
+  .ported .dot{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--terra);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .ported .dot-red{background:var(--red)} .ported .dot-green{background:var(--pine)} .ported .dot-blue{background:var(--blue)}
+  .ported .flex1{flex:1}
+  .ported .kbd{display:inline-block;background:var(--ink);color:var(--bg);border-radius:8px;padding:1px 8px;font-weight:700;font-size:13.5px}
+  .ported .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin:2px 4px 2px 0}
+  .ported .btn{display:block;width:100%;border:none;border-radius:12px;padding:12px;font-size:15.5px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;background:var(--pine);color:#fff;font-family:inherit;min-height:44px}
+  .ported .btn-ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+  .ported .btn-sm{display:inline-block;width:auto;padding:7px 14px;font-size:13.5px;border-radius:10px;min-height:36px}
+  .ported .inp{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14.5px;min-height:40px}
+  .ported .note{font-size:13px;color:var(--muted);background:var(--card2);border:1px dashed var(--line);border-radius:10px;padding:9px 11px;margin-top:8px}
+  .ported ul{padding-left:19px;margin:0}
+  .ported li{margin:4px 0}
+  .ported .tl{display:flex;gap:10px;margin:9px 0}
+  .ported .tl-t{flex:0 0 64px;font-weight:700;color:var(--terra);font-size:13.5px;padding-top:1px}
+  .ported .warn{color:var(--red);font-weight:700}
+  .ported details{margin:6px 0}
+  .ported summary{font-weight:700;cursor:pointer;padding:4px 0}
+  .ported .item{display:flex;gap:9px;padding:10px 0;border-top:1px solid var(--line);align-items:flex-start}
+  .ported .item-name{font-weight:700;font-size:14.5px}
+  .ported .del{background:none;border:none;color:var(--muted);font-size:16px;cursor:pointer;padding:2px 4px}
+  .ported canvas{max-width:100%}
+  .ported table th,.ported table td{border-color:var(--line)!important}
+  @media (prefers-color-scheme: dark){.ported table th{background:var(--card2)!important}}
   footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13.5px}
   .src{font-size:13px;color:var(--muted);margin-top:8px}
 </style>
@@ -145,9 +180,14 @@
     <a href="#timeline">总时间表</a>
     <a href="#sleep">怎么睡觉</a>
     <a href="#pain">疼痛处理</a>
+    <a href="#pump">吸奶流程</a>
     <a href="#day">一天怎么过</a>
     <a href="#redflag">危险信号</a>
     <a href="#review">42天复查</a>
+    <a href="#milk">奶量</a>
+    <a href="#log">日志</a>
+    <a href="#stage">进程</a>
+    <a href="#watch">盯护</a>
   </nav>
 
   <!-- TODAY -->
@@ -369,6 +409,54 @@
   </section>
 
   <!-- DAY -->
+
+  <!-- PUMP -->
+  <section id="pump">
+    <h2>吸奶流程：追奶按这个节奏做</h2>
+    <p class="sec-note">奶量靠排空次数带起来，不靠吃喝补。先把频率和单场流程做标准，做满 3 天看 24 小时总量趋势，不盯单次。现用熊猫布布穿戴式是「第二台」定位，在家追奶的主力应是双边电动台式。</p>
+    <div class="phase current">
+      <div class="phase-head"><h3>频率先拉满</h3><span class="badge">第一杠杆</span></div>
+      <ul style="margin:0;padding-left:1.15em;font-size:14.5px">
+        <li><strong>24 小时亲喂 + 吸奶合计 8~12 次</strong>，白天间隔 ≤3 小时、夜里 ≤4 小时。</li>
+        <li><strong>凌晨 2~4 点那次别省</strong>：那个时段泌乳素最高，对涨量最值钱。</li>
+        <li>按 <strong>24 小时总量</strong>记账：早上多、傍晚少是正常波动，单次 10ml 说明不了问题。</li>
+      </ul>
+    </div>
+    <h3 style="margin:18px 0 8px">单场流程（例：上次 21:30 吸，下一场 23:20 开始）</h3>
+    <table class="tbl">
+      <thead><tr><th>步骤</th><th>怎么做</th><th>要点</th></tr></thead>
+      <tbody>
+        <tr><td>准备 5 分钟</td><td data-k="怎么做">先上厕所、喝几口温水；半靠 30~45 度垫好后背和膝下；温毛巾热敷两边 2~3 分钟，从腋下往乳头方向轻轻捋；手挤出几滴奶润一下乳头。</td><td data-k="要点">放松才有奶阵，紧盯刻度最抑制下奶。</td></tr>
+        <tr><td>装杯检查</td><td data-k="怎么做">熊猫布布穿戴式：鸭嘴阀贴平不翘边、硅胶碗密封不漏气；上杯后乳头必须在隧道正中央；内衣把杯体托紧贴住，但别勒到压乳房。两边都戴好再一起开机。</td><td data-k="要点">穿戴式最大的坑是移位偏心，偏一点就吸不出来。</td></tr>
+        <tr><td>0~2 分钟</td><td data-k="怎么做">按摩 / 刺激模式，低中档，等奶阵（出奶、或乳房有酥麻胀感就是来了）。</td><td data-k="要点">奶阵没来别急着上高档。</td></tr>
+        <tr><td>2~8 分钟</td><td data-k="怎么做">切吸乳模式，档位用「最高但不痛」那一档，奶会成线流一阵。</td><td data-k="要点">痛就是错了，忍痛吸会把奶阵憋回去。</td></tr>
+        <tr><td>约 8 分钟</td><td data-k="怎么做">流速变滴、基本没了——这是第一波奶阵结束。</td><td data-k="要点">正常现象，不是吸完了，别关机。</td></tr>
+        <tr><td>8~10 分钟</td><td data-k="怎么做">切回按摩 / 刺激模式 2 分钟，等第二波奶阵（配合下方速查的救奶阵 4 步）。</td><td data-k="要点">第二波量少但是追奶关键。</td></tr>
+        <tr><td>10~17 分钟</td><td data-k="怎么做">第二波来了切回吸乳模式，继续吸到流速再次变慢。</td><td data-k="要点">身体微微前倾，手可隔着杯压乳房上部辅助。</td></tr>
+        <tr><td>17~20 分钟</td><td data-k="怎么做">又变滴了就关机收尾。单场总时长 15~20 分钟。</td><td data-k="要点">别硬磨到痛，磨不出奶只磨伤乳头。</td></tr>
+        <tr><td>手挤收尾 3~5 分钟</td><td data-k="怎么做">摘杯后马上手挤：拇指食指成 C 形，放在乳晕外 2~3cm，先往胸壁方向压、再往前捻；按时钟方向换 3~4 个点位，两边轮换 2 轮，一边变慢就换另一边。</td><td data-k="要点">穿戴式吸不干净的角落靠这步，手挤信号最强。</td></tr>
+      </tbody>
+    </table>
+    <h3 style="margin:18px 0 8px">中途问题速查</h3>
+    <table class="tbl">
+      <thead><tr><th>情况</th><th>处理</th></tr></thead>
+      <tbody>
+        <tr><td>吸了七八分钟没奶了</td><td data-k="处理">按顺序 4 步：①查杯体移位 / 漏气，暂停重新对正密封；②切刺激模式 2 分钟；③手压乳房上部和外侧，压 5 秒松开反复按，身体微前倾；④闭眼慢呼吸、闻一下宝宝的小衣服，别盯着量。3 分钟还不来，就维持舒服档吸满 15 分钟，然后转手挤收尾，不算失败。</td></tr>
+        <tr><td>开场 2~3 分钟一滴没有</td><td data-k="处理">奶阵没到：刺激模式延长到 3~4 分钟，手指轻轻滚动乳头，再热敷一下，来了再切吸乳模式。</td></tr>
+        <tr><td>一边有、一边零</td><td data-k="处理">零的那边多半没对正或阀没装好：停下重装重对，那边先手挤十几下打开，再上杯。</td></tr>
+        <tr><td>痛、乳头被吸白 / 发麻</td><td data-k="处理">立刻降 1~2 档。总这样就是喇叭罩尺寸不对：量乳头直径，罩内径 = 乳头直径 +1~3mm。</td></tr>
+        <tr><td>胸硬邦邦但吸不出</td><td data-k="处理">是水肿堵着，不是吸力不够：停机冷敷 10 分钟，手指反向按压乳晕一圈把水肿压软，先手挤到乳晕变软，再上杯吸 10 分钟。</td></tr>
+        <tr><td>中途宝宝醒了哭</td><td data-k="处理">停机，先抱给妈妈试亲喂（亲喂永远优先于吸奶器）；她吃完这边还胀，补吸 10 分钟。如果家人已经瓶喂上了，这一场就安心吸完别打断。</td></tr>
+      </tbody>
+    </table>
+    <div class="day" style="margin-top:12px">
+      <div class="slot"><div class="t">动力吸 · 每天 1 次连做 3 天</div><p>选上午精神最好的时段：吸 20 分钟 → 停 10 分钟 → 吸 10 分钟 → 停 10 分钟 → 吸 10 分钟，共 1 小时，模拟宝宝猛长期频繁要奶的信号。一般 3~4 天后才看到总量上升，别做一天没涨就放弃。</p></div>
+      <div class="slot"><div class="t">椰子水和吃喝 · 实话版</div><p>椰子水可以喝，只算补水加电解质。没有任何一种水、汤、食物被证实能直接增加奶量，喝到不渴即可，不用硬灌。蛋白吃够（蛋、奶、鱼、肉正常吃），少喝油汪汪的下奶汤防堵；下奶偏方和催奶药不要自行用。</p></div>
+      <div class="slot"><div class="t">换机判据 · 先查 3 项再花钱</div><p>①喇叭罩尺寸（乳头直径 +1~3mm）；②用的是不是最高舒服档；③阀膜有没有老化漏气。三项都对、按标准做满 3 天总量还不涨，再约哺乳门诊 / IBCLC 泌乳顾问，并让医生排查贫血、甲状腺、胎盘残留。穿戴式只当第二台（出门、复查、抱娃时顶上）。</p></div>
+      <div class="slot"><div class="t">吸完记录 · 收尾动作</div><p>把时间和两边总量 ml 记下来（和宝宝喝奶量分开记，见「日志」板块提示）。吸完还胀就冷敷 10~15 分钟。吸奶器配件每用必洗、每天消毒——这条和「盯护」页的每日核对表是同一条线。</p></div>
+    </div>
+  </section>
+
   <section id="day">
     <h2>一天怎么过（第 1–2 周示例）</h2>
     <p class="sec-note">不用严格对表，节奏就一条主线：<strong>跟着饭团的 2–3 小时喂养周期走，娃睡她睡，醒着的时间一半躺、一半走。</strong></p>
@@ -417,6 +505,361 @@
     </ul>
   </section>
 
+
+  <!-- BABY SECTIONS (ported from fantuan-birth) -->
+  <section id="milk">
+    <h2>奶量：饭团主顿标准</h2>
+    <p class="sec-note">从《饭团出生》手册移植。现行标准是 11-30 定版：每顿冲 90ml 水 + 3 平勺（德爱 Pre），成品约 100ml，预计喝 70~100，她自己停。旧数字都已标注「旧执行」。</p>
+    <div class="ported">
+<div class="card card-amber">
+<div class="c-title">🌙 夜里哭了小卡：先排查，再开顿</div>
+<div class="big" style="text-align:center;padding:4px 0">哭 ≠ 饿<br>冲多少 ≠ 必须喝多少</div>
+<ul>
+<li><b>排查顺序（照着走，别跳步）：</b>①看距上顿多久、上顿喝了多少 ②摸尿布 ③竖抱拍嗝排气 ④看冷热、抱哄 ⑤出现饿信号或到间隔上限，才开顿。</li>
+<li><b>哄睡试验最多15分钟。</b>上一顿是小顿（≤60ml）、间隔又超1小时的，哄不下来就直接喂主顿，别耗到哭半小时——大人孩子都亏。</li>
+<li><b>开顿条件（满足一个）：</b>转头找奶、吃手、往怀里拱、哭声升级；或白天距上顿3小时、夜里4小时到点。</li>
+<li><b>哭完能自己睡过去，一般不是饿：</b>真饿睡不踏实，20~40分钟内会再哭醒且更凶。哭一阵放几个屁就睡了，多半是气顺了——没喂是对的，喂了反而再压一肚子气。</li>
+<li><b>吃饱就停的信号（出现两个就收，瓶里剩多少都倒掉）：</b>吸吮变慢、含着不吞；奶从嘴角漏；扭头躲、推奶嘴；手掌张开放松（饿时是攥拳）；拔出奶嘴不找、能睡过去。</li>
+<li><b>量的护栏（按3.7kg）：</b>单顿成品奶约100ml是舒适区，偶尔110没事，顿顿120+全喝光要怀疑喂多；全天总量550~650ml看日志，连续超700才算真多。</li>
+<li><b>喂多的事后证据：</b>顿顿大量吐奶、吃完就烦躁扭动、胀气加重——她是胀气底子，这几条最灵敏。</li>
+<li><b>最终裁决不看单顿，看每周体重：</b>一周涨140~210g就是刚刚好；单顿±20ml不在误差量级里，别为它焦虑。</li>
+</ul>
+</div>
+
+<div class="card card-pink">
+<div class="c-title">🧭 Frame：她负责报警，你负责流程</div>
+<ul>
+<li><b>5天的孩子没有脾气、不会要挟。</b>哭是唯一报警器：饿、胀、困、离开怀抱，全是同一个声音。她不是故意折腾人，是自己调节不了，只能把人喊回来。</li>
+<li><b>不被她牵着走 ≠ 少抱、晾哭。</b>新生儿期晾哭立不了规矩，只会哭到过载、更难哄。真正的规矩是大人这边的：流程固定，不被哭声推着乱换招、乱补奶。</li>
+<li><b>越来越难哄，多半不是抱惯坏了</b>，是错过了困点（刚打哈欠时最好哄，大哭时已过载）＋胀气累积＋30秒就换一招。她越哭越胀，越胀越哭，是个循环，要先打断循环。</li>
+<li><b>固定循环（天天一样）：</b>吃奶 → 竖抱拍嗝10分钟 → 换尿布 → 包襁褓 → 白噪音/关灯 → 哄睡。清醒满45~90分钟就开始哄睡，别等哭爆。</li>
+<li><b>一招给够3~5分钟</b>再判断有没有效；抱到睡沉15~20分钟（呼吸慢、手松开）再放下：屁股先落，再背，再头，手在胸口压一会儿再撤。</li>
+<li><b>大人底线：</b>火气上来时，把她仰面放回婴儿床（床上无软物），离开房间5~10分钟，换人接手。哭5分钟没事，抱着怒气哄才危险。<b>绝对不摇晃。</b></li>
+</ul>
+</div>
+
+<div class="card card-blue">
+<div class="c-title">🍙 饭团专属起点（本页所有数字按这个算）</div>
+<div class="tl"><div class="tl-t">11-24</div><div class="flex1"><b>11:01 出生</b>，剖宫产，体重 <b>3.53kg</b>，随后进保温箱。</div></div>
+<div class="tl"><div class="tl-t">11-26</div><div class="flex1"><b>中午出保温箱</b>，第一顿 <b>30ml</b>（正好1平勺）。</div></div>
+<div class="tl"><div class="tl-t">11-26~29</div><div class="flex1">之后一直按 <b>35ml</b> 喂到现在（11-29 凌晨3:43，第5天）。问题就在这：<b>35 是两勺之间的数，冲不出来</b>——见下一张卡。</div></div>
+<div class="tl"><div class="tl-t">11-29起</div><div class="flex1"><b>（旧执行，已被11-30定版替代）</b>当时裁决：冲调档位升到 60ml（2平勺），预计喝45~60ml，剩下的倒掉。</div></div>
+<div class="tl"><div class="tl-t">11-30</div><div class="flex1"><b>称重 3.70kg，已超过出生重 3.53kg。</b>在用奶粉是<b>德爱 Pre</b>，1平勺4.6g配30ml水。</div></div>
+<div class="tl"><div class="tl-t">11-30起</div><div class="flex1"><b>现行主顿标准（11-30定版）：每顿冲 90ml水+3平勺，成品约100ml，预计喝 70~100ml，她自己停</b>；间隔 2.5~3.5小时（白天最长3小时、夜里最长4小时，上限保留到医生确认黄疸退）；日总量目标 550~650ml，连续超700才算多。</div></div>
+</div>
+
+<div class="card card-amber">
+<div class="c-title">🌙 12-01凌晨复盘：1点喝60、不到3点饿、5点喝70+</div>
+<ul>
+<li><b>事实：</b>凌晨1点只喝了60ml，不到3点又饿了；5点那顿喝了70ml+。</li>
+<li><b>裁决：60ml低于当前主顿标准</b>（冲90ml水、成品约100、预计喝70~100）。小顿胃排空只要1.5~2小时，<b>不到3点饿是小顿的正常结果，不构成升档证据</b>。</li>
+<li><b>5点能喝70+说明：</b>她的单顿容量已经到了70~90区间，主顿冲90ml水正对她的量。</li>
+<li><b>执行：</b>回到主顿标准，冲90ml水让她喝到自己停，不因单次早饿加量；<b>连续3顿喝光成品约100ml还找，才升到冲120ml水</b>。</li>
+<li><b>猛涨期例外：</b>约12-03起（出生7~10天）傍晚1~2小时要奶属集群喂养，先按「夜里哭了小卡」排查，强饿信号可补30ml小瓶，记进日志、计入日总量。</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="c-title">📅 按天执行表（冲多少 ≠ 必须喝多少）</div>
+<table style="width:100%;border-collapse:collapse;font-size:12.5px">
+<tr><th style="border:1px solid #F0E2D3;padding:6px 4px;background:#FFF7F0;text-align:left">日期·天数</th><th style="border:1px solid #F0E2D3;padding:6px 4px;background:#FFF7F0">每顿冲（水·勺）</th><th style="border:1px solid #F0E2D3;padding:6px 4px;background:#FFF7F0">预计喝</th><th style="border:1px solid #F0E2D3;padding:6px 4px;background:#FFF7F0">间隔</th><th style="border:1px solid #F0E2D3;padding:6px 4px;background:#FFF7F0">日总量参考</th></tr>
+<tr><td style="border:1px solid #F0E2D3;padding:6px 4px"><b>11-29 第5天（已执行）</b></td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center"><b>60ml</b></td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center">45~60</td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center">2~3h</td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center">360~480</td></tr>
+<tr><td style="border:1px solid #F0E2D3;padding:6px 4px"><b>11-30 第6天（已执行）</b></td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center"><b>60ml</b></td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center">50~60</td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center">2~3h</td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center">400~480</td></tr>
+<tr><td style="border:1px solid #F0E2D3;padding:6px 4px"><b>12-01 第7天（现行）</b></td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center"><b>90ml水·3勺</b><br>成品约100</td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center">70~100</td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center">2.5~3.5h</td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center">550~650</td></tr>
+<tr><td style="border:1px solid #F0E2D3;padding:6px 4px">12-02~04 第8~10天</td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center"><b>90ml水·3勺</b><br>成品约100</td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center">70~100</td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center">2.5~3.5h</td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center">550~650</td></tr>
+<tr><td style="border:1px solid #F0E2D3;padding:6px 4px">12-05~08 第11~14天</td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center"><b>90ml水·3勺</b><br>成品约100</td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center">85~100</td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center">约3h</td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center">600~700</td></tr>
+<tr><td style="border:1px solid #F0E2D3;padding:6px 4px">12-09~15 第3周</td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center"><b>120ml水·4勺</b><br>成品约130</td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center">100~120</td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center">3~3.5h</td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center">630~770</td></tr>
+<tr><td style="border:1px solid #F0E2D3;padding:6px 4px">12-16~22 第4周</td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center"><b>120ml水·4勺</b><br>成品约130</td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center">110~130</td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center">3~4h</td><td style="border:1px solid #F0E2D3;padding:6px 4px;text-align:center">700~840</td></tr>
+</table>
+<div class="note">升档前提是上一档被连续喝光（见「加量判断器」），不是到日子机械升。日总量用体重校验：按11-30体重3.70kg，日总量目标 <b>550~650ml/天</b>（约150~175ml/kg/天），连续超700才算多；看体重曲线，不追单日数字。表里「冲」提前一档，是为了让她永远有的喝、由她决定停在哪。</div>
+</div>
+
+<div class="card card-amber">
+<div class="c-title">🥄 冲奶只认整数勺：35ml 的问题在这</div>
+<div class="big" style="text-align:center;padding:4px 0">入口量可以是任意数<br>冲调量必须是 30 的整数倍</div>
+<ul>
+<li>在用的是<b>德爱 Pre</b>：<b>1平勺4.6g = 30ml水</b>：30→1勺，60→2勺，90→3勺，120→4勺，150→5勺，180→6勺。<b>先加水、后加粉，平勺刮平。</b></li>
+<li>35ml喝不饱是上一阶段的事（旧执行）。<b>现行标准动作（11-30定版）：冲90ml水（3平勺），成品约100ml，喝70、80、100都行，她自己停，剩下的倒掉。</b></li>
+<li><b>严禁用半勺、估勺凑35/45</b>，也严禁多加水（冲稀）或少加水（冲浓）：浓度错了，轻则营养不够、胀气，重则电解质和肾脏负担。这条没有商量余地。</li>
+<li><b>剩奶标准（国内外一致）：</b>已经喂到嘴边的奶，<b>1小时后倒掉</b>，不回锅、不温第二次、不留到下一顿。唾液进了奶瓶，细菌长得很快。</li>
+<li>冲好还没喂的：室温别放超过 <b>2小时</b>；要提前冲，只能冷藏，且只限没喂过的（见下一张的国际做法和咱家的取舍）。</li>
+<li>水温、顺序以<b>奶粉罐说明</b>为准，别把不同品牌的冲法混着用；滴手腕内侧温热不烫再喂。</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="c-title">🌍 国内外对比：更优解是什么</div>
+<details open><summary>A. 国内医院/月嫂标准法（咱家现在就用这个）</summary>
+<ul><li>每顿按整数勺现冲，喝剩倒掉。</li><li><b>优点：</b>流程最短、配比永远准、无菌风险最低，半夜脑子不清醒也不会出错。</li><li><b>缺点：</b>食量卡在两档之间时有浪费，比如冲90ml水、喝70，剩约30ml成品。</li></ul></details>
+<details><summary>B. 美国 CDC/AAP 认可的「大壶分装法」（Pitcher Method）</summary>
+<ul><li>一次按整数勺冲一大壶（如240ml=8勺），立刻冷藏；每顿倒出需要的量温热喂。<b>没喂过的冷藏奶24小时内可用</b>，喂过的剩奶照样1小时倒掉。</li><li><b>优点：</b>几乎零浪费，夜里倒出来就能喂。</li><li><b>代价：</b>冰箱要≤4℃、壶要消毒、必须贴时间标签、只能温一次，任何一步乱了风险全回来。</li><li><b>对饭团的裁决：第一个月不用。</b>她进过保温箱、便血还没复查完，属于要按最保守档的人群。满月后体重和复查都稳了，再评估要不要用B省这点奶粉钱。</li></ul></details>
+<details><summary>C. 欧日即饮液体奶（Ready-to-Feed）</summary>
+<ul><li>无菌小瓶，开盖即喂，没有配比这回事，国外医院/NICU常用。</li><li><b>裁决：</b>国内贵且难买，只适合当出门/就医的应急备用，日常没必要。</li></ul></details>
+<div class="card card-green" style="margin-top:10px">
+<div class="c-title">✅ 更优解（定版）</div>
+<div class="flex1">第一个月只用 <b>A法（国内现冲法）：每顿冲90ml水+3平勺，成品约100ml，预计喝70~100，她自己停，剩的1小时倒掉</b>。浪费的剩奶是买「配比永远对＋流程永远简单」的钱，不心疼。<b>大壶分装法（B法）满月后再评估，这点不变。</b></div>
+</div>
+</div>
+
+<div class="card card-blue">
+<div class="c-title">⏰ 间隔：动态，不严格3小时</div>
+<ul>
+<li><b>严格3小时是医院和保温箱的排班表，不是家庭标准。</b>国内外指南（AAP、中国《新生儿母乳喂养》口径）都是<b>按需喂养＋设最长间隔</b>。</li>
+<li><b>白天：</b>出现早饿信号（砸吧嘴、吃手、头左右找、哼唧）就喂，不看表硬等；间隔一般2.5~3.5小时，但<b>白天最长别超过3小时没吃</b>——体重已在11-30回到3.70kg、超过出生重，<b>这条上限保留到医生确认黄疸退了</b>再放开。</li>
+<li><b>夜里：</b>最长可以拉到 <b>4小时</b> 一觉；超过就叫醒喂。等<b>医生确认黄疸退了</b>＋体重稳后，夜里她睡多久就多久，不再定点叫醒。</li>
+<li><b>傍晚集群喂养：</b>1.5~2小时就要一次，连着闹两三个小时，是第1~2周的正常节目，在催奶量跟上，不是奶不够、不是喂错了。</li>
+<li><b>不是每次哭都喂：</b>刚吃饱1小时内＋肚子鼓硬，先拍嗝排气、先哄睡。困过头也会哭着找奶的样子，先判断再出手（见Frame卡）。</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="c-title">🧮 加量判断器（每顿喂完点一遍）</div>
+<div class="c-small">这顿冲了多少水（ml）（成品约比水量多10ml）</div>
+<select class="inp" id="mjPrep"><option value="30">30（1勺）</option><option value="60">60（2勺）</option><option value="90" selected>90（3勺·成品约100）</option><option value="120">120（4勺·成品约130）</option><option value="150">150（5勺）</option></select>
+<div class="c-small" style="margin-top:8px">实际喝了多少（ml）</div>
+<input type="text" inputmode="numeric" class="inp" id="mjDrank" placeholder="比如 80">
+<div class="c-small" style="margin-top:8px">喝完的状态</div>
+<select class="inp" id="mjMood"><option value="hungry">喝光/快喝光，还找奶、砸吧嘴</option><option value="ok">喝完满足，能睡/能安静玩</option><option value="refuse">推奶嘴、扭头、含着不咽，剩不少</option><option value="gassy">没喝完就哭，肚子鼓、腿蜷、像胀气</option></select>
+<div class="c-small" style="margin-top:8px">这种情况连续第几顿了</div>
+<select class="inp" id="mjStreak"><option value="1">第1顿</option><option value="2">连续2顿</option><option value="3">连续3顿及以上</option></select>
+<button class="btn btn-pink" style="margin-top:10px" onclick="milkJudge()">判断下一顿怎么冲</button>
+<div class="note" id="mjVerdict">规则先记死：<b>升档只升冲调档（+30=多1勺），实际多喝多少由她决定；单顿喝光不升，连续3顿喝光还找才升。</b></div>
+<ul style="margin-top:8px">
+<li><b>升档触发：</b>连续3顿喝光成品约100ml还找奶＋不到2小时又饿 → 下一顿冲120ml水（4平勺）。</li>
+<li><b>不升的情况：</b>只喝光1顿（可能只是这顿饿）；哭但刚吃饱、肚子鼓（那是胀气，喂更多更胀）。</li>
+<li><b>降档：</b>连续3顿都剩20ml以上 → 冲调降一档，或保持档位但绝不硬喂完。</li>
+<li><b>停的手势：</b>推奶嘴、扭头、含着不咽、奶从嘴角流——出现任何一个就停，剩下的倒掉，这一顿结束。</li>
+</ul>
+</div>
+
+<div class="card card-green">
+<div class="c-title">✔️ 吃没吃够：看一天，不看一顿</div>
+<ul>
+<li><b>尿：</b>第6天起每天 ≥6 次湿尿布，尿色淡。</li>
+<li><b>便：</b>已转金黄色糊便，每天有；再出现红点/血丝、或量明显变多，拍照留尿布并就医（她便血还没复查完，这条一直有效）。</li>
+<li><b>体重：</b>已于11-30（第6天）称得 <b>3.70kg</b>，超过出生重3.53kg；之后每天约 +20~30g、每周 +140~210g。每周同一台秤、同一时段称一次就够，别天天称着焦虑。</li>
+<li><b>精神：</b>醒时有力气哭、能自己醒来要奶，是好信号；嗜睡叫不醒、整顿拒奶，比奶量数字重要得多（见红旗）。</li>
+</ul>
+</div>
+
+<div class="card card-red">
+<div class="c-title">🚑 喂养红旗：出现任何一个，直接就医/打儿科电话</div>
+<ul>
+<li>整顿拒奶、嗜睡叫不醒，或哭声变弱</li>
+<li>体温 ≥38℃ 或 &lt;36.5℃（她还不满28天，发烧不过夜观察）</li>
+<li>肚子硬胀、不放屁不拉、呕吐（尤其喷射状/黄绿色）</li>
+<li>大便红点/血丝再现或变多、黑便、便里黏液多</li>
+<li>一天湿尿布 &lt;4 次、嘴唇干、囟门凹</li>
+<li>呼吸费劲、脸色发青发灰、皮肤黄染迅速加重到手脚</li>
+</ul>
+</div>
+    </div>
+  </section>
+
+  <section id="log">
+    <h2>日志：喂奶与体重记录</h2>
+    <p class="sec-note">记录存在这台设备的浏览器里（localStorage），新增后不能修改、只能删掉重记，保证原始数据可信。判断加量、跟月嫂对齐，都看这里的数。</p>
+    <div class="ported">
+<div class="card">
+<div class="c-title">🍼 记一顿（记完不能改，只能删）</div>
+<div class="c-small">规则定死：<b>新增后不提供修改</b>，记错了就删掉那条重新记——这样日志永远是原始记录，判断加量时不会被改过的数骗了。时间自动记，按下按钮那一刻为准。</div>
+<div style="display:flex;gap:8px;margin-top:8px">
+<div class="flex1"><div class="c-small">冲（ml）</div><select class="inp" id="lgPrep"><option value="30">30（1勺）</option><option value="60">60（2勺）</option><option value="90" selected>90（3勺·成品约100）</option><option value="120">120（4勺）</option><option value="150">150（5勺）</option></select></div>
+<div class="flex1"><div class="c-small">实际喝（ml）</div><input type="text" inputmode="numeric" class="inp" id="lgDrank" placeholder="如 80"></div>
+</div>
+<button class="btn btn-pink" style="margin-top:10px" onclick="lgAdd()">记一顿（自动记当前时间）</button>
+<div class="big" id="lgTotal" style="text-align:center;padding-top:8px">今天还没记录</div>
+<div class="c-small" id="lgSince" style="text-align:center"></div>
+<div class="note">妈妈吸奶记录分开记：吸完把<b>时间＋两边总量ml</b>单独记一笔（手机备忘录即可），别混进宝宝喝奶量，不然日总量会算重。吸奶节奏见「吸奶流程」板块。</div>
+</div>
+
+<div class="card">
+<div class="c-title">📈 喂奶曲线（自动画线）</div>
+<div class="c-small">粉线＝每顿实际喝的量（按记录时间排），灰柱＝那顿冲的量。线一路往上爬、灰柱总被喝光，就是该升档的信号；线掉下来或剩很多，先想胀气和困，别先想奶不够。</div>
+<canvas id="feedChart" style="width:100%;height:190px;display:block;margin-top:8px"></canvas>
+<div class="c-small" id="feedChartNote"></div>
+</div>
+
+<div class="card">
+<div class="c-title">📒 全部记录（只能删，不能改）</div>
+<div id="lgList"></div>
+</div>
+
+<div class="card card-green">
+<div class="c-title">⚖️ 体重：每周称一次，记这里</div>
+<div class="c-small">规矩：<b>每周同一天、同一台秤、同一时段</b>（比如每周一早上、喂奶前、只穿尿布）称一次就够，天天称只制造焦虑。里程碑：<b>已于11-30回到并超过出生重，称得3.70kg（出生3.53kg）</b>，之后每周约 <b>+140~210g</b>（每天20~30g）。两次称重之间没长、或掉了超过100g，把那周的喂养日志一起带去问医生。</div>
+<div style="display:flex;gap:8px;margin-top:8px">
+<div class="flex1"><div class="c-small">体重（克，如 3480）</div><input type="text" inputmode="numeric" class="inp" id="wtVal" placeholder="如 3480"></div>
+</div>
+<button class="btn btn-pink" style="margin-top:10px" onclick="wtAdd()">记一次体重（自动记今天日期）</button>
+<canvas id="wtChart" style="width:100%;height:150px;display:block;margin-top:10px"></canvas>
+<div class="c-small">绿线＝体重，虚线＝出生重 3530g。先掉后涨是正常曲线，关键看第2周起有没有稳定往上。</div>
+<div id="wtList" style="margin-top:6px"></div>
+</div>
+
+<div class="card card-amber">
+<div class="c-title">🔔 即将遇到（按 11-24 出生对齐，你没想起来的先替你记着）</div>
+<div class="tl"><div class="tl-t">最优先</div><div class="flex1"><b>便血复查还没闭环</b>：大便常规＋潜血要找机会补上；再出现红点，先拍照留尿布再就医，别等下一条的时间点。</div></div>
+<div class="tl"><div class="tl-t">11-29~12-02</div><div class="flex1"><b>黄疸高峰尾巴</b>：第5~7天是峰值区。出院时约的黄疸复查别错过；黄染蔓延到手脚、或她嗜睡不吃，提前去测胆红素。</div></div>
+<div class="tl"><div class="tl-t">12-01~08</div><div class="flex1"><b>脐带脱落窗口</b>：一般出生后1~2周脱落。脱落前保持干燥、别手抠；脱落后少量渗血正常，红肿、臭味、持续出血就医。</div></div>
+<div class="tl"><div class="tl-t">约12-03</div><div class="flex1"><b>第一个猛涨期（7~10天）</b>：会突然变成1~2小时就要吃、傍晚连着闹，是来催奶量的，2~3天过去。别在这个窗口怀疑奶不够而乱加顿加量。</div></div>
+<div class="tl"><div class="tl-t">约12-08</div><div class="flex1"><b>维生素D该开始了</b>：一般出生后约2周起每天400IU（奶粉喂养听医生按奶量折算）。下次见医生时确认品牌和剂量，别自己先买一堆。</div></div>
+<div class="tl"><div class="tl-t">12月中</div><div class="flex1"><b>足底血结果查询</b>：11-27采的筛查，结果一般1~2周出，在医院公众号/筛查中心查；没消息通常是好消息，但<b>要自己查到才算闭环</b>，别只等电话。</div></div>
+<div class="tl"><div class="tl-t">12月中</div><div class="flex1"><b>卡介苗脓包期</b>：11-26打的左上臂，2~4周后会红肿、起小脓包，这是正常反应：不挤、不贴创可贴、洗澡避开揉搓，破了擦干就行；腋下摸到肿块或长期不愈才就医。</div></div>
+<div class="tl"><div class="tl-t">12月中下旬</div><div class="flex1"><b>胀气高峰（传说中的二月闹提前预告）</b>：第2~6周肠胀气最重，傍晚闹得最凶。排气操、飞机抱、拍嗝的流程提前练熟，到时候别临时换十种办法。</div></div>
+<div class="tl"><div class="tl-t">12-24前</div><div class="flex1"><b>出生证明</b>：一般出生后1个月内办，<b>办之前必须先定名</b>——名字没定，这件事会被卡住。定名和办证要一起排进12月。</div></div>
+<div class="tl"><div class="tl-t">12-24</div><div class="flex1"><b>满月</b>：乙肝第2针该打了，提前问社区接种门诊时间；满月儿保顺带确认五联、沛儿13有没有货，并把<b>轮状第一剂</b>的时间钉死（第一剂必须在6~12周内开口，过期打不了）。</div></div>
+<div class="tl"><div class="tl-t">约01-05</div><div class="flex1"><b>42天复查</b>：妈妈（伤口、恶露、盆底）和宝宝（体重、发育、黄疸消退）一起，提前一周挂号，别等到日子才约。</div></div>
+<div class="tl"><div class="tl-t">02-22前</div><div class="flex1"><b>上户口＋新生儿医保</b>：出生90天内参保，缴费可追溯到出生日，住院那笔才有机会报。顺序是：出生证明 → 户口 → 医保，别倒着跑。</div></div>
+<div class="note">还有两件小事：<b>听力筛查</b>如果出院前没做或没通过，42天内要复查，问清出院小结上写的是哪种；<b>安全座椅</b>下次坐车去复查就要用，别抱着坐车。</div>
+</div>
+    </div>
+  </section>
+
+  <section id="stage">
+    <h2>进程：出生头 2 个月</h2>
+    <p class="sec-note">每周看一格：会发生什么、要记录什么、什么线越过就找医生。详细核对标准在「盯护」。</p>
+    <div class="ported">
+<div class="card card-pink">
+<div class="c-title">🗓 出生头2个月进程表（11-24出生）</div>
+<div class="flex1">用法：每周看一格——<b>注意</b>是这阶段会发生什么，<b>记录</b>是每天要落到日志的数，<b>阈值</b>是越线就找医生/找高举的线。详细核对标准在「盯护」页。</div>
+</div>
+
+<div class="card">
+<div class="c-title">第1周 11-24~11-30（已走完，对照复盘）</div>
+<ul>
+<li><b>注意：</b>体重先降后升是生理的（最多降出生重10%以内）；黄疸第3~5天最高峰；胎便黑绿→金黄过渡；出保温箱后落地醒、胀气开始。</li>
+<li><b>记录：</b>每顿奶量和时间、大小便次数、体温、黄疸范围。</li>
+<li><b>阈值：</b>体重降超10%；黄疸黄到手脚心；发烧≥38℃直接就医。✅ 实际：11-30体重3.70kg已超出生重；卡介苗＋乙肝第1针已补打；大便曾疑似血丝，彩超只见胀气——<b>便常规＋隐血复查还没做，仍在待办</b>。</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="c-title">第2周 12-01~12-07（本周）</div>
+<ul>
+<li><b>注意：</b>脐带预计这周脱落（保持干燥、不拽）；<b>约12-03第一个猛涨期</b>：突然1~2小时就要吃、傍晚连闹2~3天，是催奶量的，不是喂错了；黄疸应明显消退。</li>
+<li><b>记录：</b>奶量日志（主顿冲90ml水、预计喝70~100）、周体重（12-07前后称，目标比3.70kg再涨140~210g）、脐带脱落日期。</li>
+<li><b>阈值：</b>黄疸满2周还不退或加深→就医；脐部红肿渗液→就医；猛涨期过了还每小时要吃→回看是不是顿顿没吃够。</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="c-title">第3周 12-08~12-14</div>
+<ul>
+<li><b>注意：</b><b>约12-08起维生素D每天400IU</b>（品牌剂量先问医生，按奶量折算）；<b>肠胀气/肠绞痛进入高峰期（第2~6周）</b>：傍晚固定时段哭闹、肚子鼓、蹬腿放屁，是发育过程，排气操＋飞机抱＋拍嗝是主力，不是加奶的理由；卡介苗接种处开始红肿起小脓包，正常，不挤不贴创可贴。</li>
+<li><b>记录：</b>维D开始日期、哭闹时段和时长（找规律）、周体重。</li>
+<li><b>阈值：</b>哭闹连续超3小时哄不住、或伴呕吐/便血/发烧→就医；<b>足跟血筛查结果这周要主动查</b>（医院公众号/电话），别只等通知。</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="c-title">第4周 12-15~12-21</div>
+<ul>
+<li><b>注意：</b>湿疹、热疹开始高发（别捂厚，室温24~25℃）；奶量进入冲120ml档的衔接期（按连续3顿喝光才升档，不到点不硬升）；睡眠仍是吃睡循环，但清醒时间慢慢变长。</li>
+<li><b>记录：</b>奶量、周体重（满月前目标约4.3kg上下）、皮肤情况。</li>
+<li><b>阈值：</b>湿疹破溃流水、结黄痂→就医；体重周涨幅低于100g→带日志找医生。</li>
+</ul>
+</div>
+
+<div class="card card-amber">
+<div class="c-title">🎂 满月节点 12-24（硬截止，别拖）</div>
+<ul>
+<li><b>出生医学证明：最迟12-24前办</b>——前提是名字定下来，起名是当前第一待办。</li>
+<li><b>乙肝第2针</b>满月打；去社区医院建档时一次问清：<b>五联、沛儿13有没有货</b>，并定下<b>轮状病毒第1剂</b>时间（必须6~12周内开口，过期不能补）。</li>
+<li>满月评估：体重、喂养方式复盘（大壶分装法满月后可重新评估）；便血复查若还没做，满月体检时一并提。</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="c-title">第5~6周 12-22~01-04</div>
+<ul>
+<li><b>注意：</b>肠绞痛高峰尾巴，哭闹应开始递减；昼夜感萌芽：白天多互动、夜里喂奶不开大灯不逗玩；可以开始每天几次、每次1~2分钟的俯卧抬头练习（醒着、大人盯着）。</li>
+<li><b>记录：</b>夜里最长睡眠时长、周体重、哭闹总时长趋势。</li>
+<li><b>阈值：</b>42天复查约01-05，<b>提前一周（约12-29）就把妈妈＋宝宝的号约上</b>；妈妈伤口、恶露异常（量突然增多、异味、发烧）随时就医不等复查。</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="c-title">第7~8周 01-05~01-24（满2个月）</div>
+<ul>
+<li><b>注意：</b><b>二月龄疫苗批约01-24前后：五联第1剂＋沛儿13第1剂＋轮状病毒第1剂</b>（轮状最迟12周、约02-16前必须开口，整程32周内打完）；开始有社会性微笑、追视追听、咿呀发声；睡眠夜里有望拉出4~5小时长觉，夜间4小时叫醒线在医生确认黄疸退、体重稳后可以解除。</li>
+<li><b>记录：</b>疫苗接种日期和反应（低热、局部红肿多为1~2天自愈）、周体重、抬头/追视表现。</li>
+<li><b>阈值：</b>接种后高热≥38.5℃超24小时或精神差→就医；<b>户口办完紧接着办新生儿医保，死线02-22</b>（出生90天内办，费用可追溯到出生日）。</li>
+</ul>
+</div>
+
+<div class="card card-green">
+<div class="c-title">📌 贯穿2个月的每日记录清单（就这5样）</div>
+<ul>
+<li>每顿：时间＋冲多少＋喝多少（日志页）</li>
+<li>每天：湿尿布次数、大便次数和性状（有红色先拍照）</li>
+<li>每天：体温1次（异常加测）</li>
+<li>每周：体重1次（同秤同时段）</li>
+<li>随手记：脐带脱落、维D开始、疫苗日期这类一次性事件，记在日志备注里</li>
+</ul>
+</div>
+    </div>
+  </section>
+
+  <section id="watch">
+    <h2>盯护：宝妈和姥姥的核对表</h2>
+    <p class="sec-note">手法归月嫂，指标归家人。发现异常只记录、告诉高举，不当场纠正手法。</p>
+    <div class="ported">
+<div class="card card-pink">
+<div class="c-title">👀 宝妈＋姥姥的岗位：不是跟月嫂比专业，是当质检员</div>
+<ul>
+<li><b>手法归月嫂，指标归你们。</b>怎么抱、怎么哄是她的专业；但孩子吃多少、拉多少、烧不烧，是有数字的，数字谁都能核对——这就是你们的评判标准，不用凭感觉。</li>
+<li><b>有分歧不吵架，走三步：</b>摆数据（日志里写着）→ 引标准（这张卡和医生的话）→ 给动作（要改的那一件事）。标准在卡上，不在谁嗓门大。</li>
+<li><b>红线问题不讨论：</b>发烧、便血、拒奶、叫不醒——直接打电话给高举、直接就医，不用先跟任何人商量对错。</li>
+<li><b>你们的核对结果，就是高举跟月嫂对齐的依据。</b>你们不用当面怼她，把异常记下来、告诉高举，由他去谈。</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="c-title">📋 每日核对表（照着一项项看，正常打勾、异常记日志）</div>
+<table style="width:100%;border-collapse:collapse;font-size:12.5px">
+<tr><th style="border:1px solid #F0E2D3;padding:6px 4px;background:#FFF7F0;text-align:left">指标</th><th style="border:1px solid #F0E2D3;padding:6px 4px;background:#FFF7F0">怎么看</th><th style="border:1px solid #F0E2D3;padding:6px 4px;background:#FFF7F0">正常线</th><th style="border:1px solid #F0E2D3;padding:6px 4px;background:#FFF7F0">警报线（记下＋告诉高举）</th></tr>
+<tr><td style="border:1px solid #F0E2D3;padding:6px 4px"><b>吃奶量</b></td><td style="border:1px solid #F0E2D3;padding:6px 4px">看日志每顿＋日总量</td><td style="border:1px solid #F0E2D3;padding:6px 4px">日总量约550~650ml（按3.7kg），每顿喝到自己停</td><td style="border:1px solid #F0E2D3;padding:6px 4px">整顿拒奶；连续2顿明显变少；日总量低于450ml</td></tr>
+<tr><td style="border:1px solid #F0E2D3;padding:6px 4px"><b>喂奶间隔</b></td><td style="border:1px solid #F0E2D3;padding:6px 4px">看日志时间</td><td style="border:1px solid #F0E2D3;padding:6px 4px">白天≤3小时、夜里≤4小时有一顿</td><td style="border:1px solid #F0E2D3;padding:6px 4px">变成每小时喂一次小顿；或间隔超上限还没喂</td></tr>
+<tr><td style="border:1px solid #F0E2D3;padding:6px 4px"><b>小便</b></td><td style="border:1px solid #F0E2D3;padding:6px 4px">数湿尿布</td><td style="border:1px solid #F0E2D3;padding:6px 4px">每天≥6次，尿色淡</td><td style="border:1px solid #F0E2D3;padding:6px 4px">一天少于4次；尿色深黄、带粉色结晶</td></tr>
+<tr><td style="border:1px solid #F0E2D3;padding:6px 4px"><b>大便</b></td><td style="border:1px solid #F0E2D3;padding:6px 4px">换尿布时看颜色性状</td><td style="border:1px solid #F0E2D3;padding:6px 4px">金黄糊状，每天1~4次</td><td style="border:1px solid #F0E2D3;padding:6px 4px"><b>再出现红点/血丝先拍照再扔尿布</b>；黑便、白灰便、水样喷射、黏液多</td></tr>
+<tr><td style="border:1px solid #F0E2D3;padding:6px 4px"><b>体温</b></td><td style="border:1px solid #F0E2D3;padding:6px 4px">腋温，每天测1次＋手感异常时加测</td><td style="border:1px solid #F0E2D3;padding:6px 4px">36.5~37.5℃</td><td style="border:1px solid #F0E2D3;padding:6px 4px"><b>≥38℃或＜36.5℃：不满28天不过夜等，直接就医</b></td></tr>
+<tr><td style="border:1px solid #F0E2D3;padding:6px 4px"><b>精神</b></td><td style="border:1px solid #F0E2D3;padding:6px 4px">醒时观察</td><td style="border:1px solid #F0E2D3;padding:6px 4px">能自己醒来要奶，哭声有力</td><td style="border:1px solid #F0E2D3;padding:6px 4px">嗜睡叫不醒、哭声变弱、整顿不吃</td></tr>
+<tr><td style="border:1px solid #F0E2D3;padding:6px 4px"><b>呼吸</b></td><td style="border:1px solid #F0E2D3;padding:6px 4px">睡着时看胸口起伏，数1分钟</td><td style="border:1px solid #F0E2D3;padding:6px 4px">每分钟30~60次，嘴唇粉红，喂后哼唧20分钟内消</td><td style="border:1px solid #F0E2D3;padding:6px 4px">持续＞60次、鼻翼扇动、肋骨下凹陷、嘴唇发青、喉鸣不退</td></tr>
+<tr><td style="border:1px solid #F0E2D3;padding:6px 4px"><b>黄疸</b></td><td style="border:1px solid #F0E2D3;padding:6px 4px">白天自然光下看：脸→身子→腿→手脚心，黄退的顺序反过来</td><td style="border:1px solid #F0E2D3;padding:6px 4px">只黄在脸和上身，且一天比一天淡</td><td style="border:1px solid #F0E2D3;padding:6px 4px">黄到手脚心、颜色加深、或伴吃奶差精神差——就医测胆红素</td></tr>
+<tr><td style="border:1px solid #F0E2D3;padding:6px 4px"><b>脐带</b></td><td style="border:1px solid #F0E2D3;padding:6px 4px">换尿布时看根部</td><td style="border:1px solid #F0E2D3;padding:6px 4px">干燥、无味，预计12-01~08自己脱落</td><td style="border:1px solid #F0E2D3;padding:6px 4px">红肿、渗液、出血、臭味——就医；脱落前不沾水、不硬拽</td></tr>
+<tr><td style="border:1px solid #F0E2D3;padding:6px 4px"><b>皮肤</b></td><td style="border:1px solid #F0E2D3;padding:6px 4px">屁股、脖子、腋下褶皱</td><td style="border:1px solid #F0E2D3;padding:6px 4px">干爽；尿后温水棉柔巾从前向后擦、晾1~2分钟再穿新尿布</td><td style="border:1px solid #F0E2D3;padding:6px 4px">红臀破皮、疹子扩散、卡介苗处异常红肿流脓（12月中起小脓包是正常，不挤不贴）</td></tr>
+<tr><td style="border:1px solid #F0E2D3;padding:6px 4px"><b>体重</b></td><td style="border:1px solid #F0E2D3;padding:6px 4px">每周1次，同秤、同时段、记进日志体重区</td><td style="border:1px solid #F0E2D3;padding:6px 4px">每周涨140~210g</td><td style="border:1px solid #F0E2D3;padding:6px 4px">不涨或下降——带日志找医生调总量</td></tr>
+</table>
+<div class="note">核对的窍门：<b>你们只负责发现和记录，不负责当场纠正手法。</b>发现对不上标准，记进日志＋告诉高举，就是满分完成任务。</div>
+</div>
+
+<div class="card card-blue">
+<div class="c-title">🧾 喂养流程核对（不用懂原理，照单看动作有没有做）</div>
+<ul>
+<li>冲奶：<b>先加水后加粉、平勺刮平、只用整数勺</b>（30ml水=1勺），没有半勺、没有多加少加水</li>
+<li>喂过的剩奶：<b>1小时倒掉</b>，不回锅、不温第二次、不留下一顿</li>
+<li>每顿喂完：<b>竖抱拍嗝</b>，再竖抱15~20分钟才放下（夜里简化版也要抱够10分钟）</li>
+<li>放下睡：<b>仰睡、床上无软物无厚被</b>，不趴睡不侧睡垫东西</li>
+<li>每顿<b>记日志</b>：时间、冲多少、喝多少、大便情况——没记的那一顿，等于没人能核对</li>
+<li>奶瓶奶嘴：每顿洗、每天消毒；吸奶器配件每用必洗、每天消毒</li>
+<li>抱娃喂奶前洗手；有人嗓子不舒服，戴口罩再抱</li>
+</ul>
+</div>
+
+<div class="card card-green">
+<div class="c-title">🗣 有分歧时的话术：摆数据，不摆感觉</div>
+<ul>
+<li><b>通用三句：</b>“日志上这三天是……（数据）”“医生/卡上定的线是……（标准）”“咱先按这个试两天，再看数据（动作）。”——说完就停，不追加评价对方的话。</li>
+<li>例（间隔太碎）：“昨天日志上一共喂了11次，夜里最长才睡1小时。卡上定的是一顿吃够、夜里最长4小时。咱试两天主顿法，看她夜里能不能睡长。”</li>
+<li>例（量存疑）：“今天总量才420，卡上的线是550上下。下一顿按90ml水（3勺）冲、成品约100，她喝多少算多少，剩的倒掉。”</li>
+<li><b>对方左顾言他时，不接新话题</b>，只把上面三句再平静说一遍；还谈不拢，就一句“那让高举来定”，转身走开——输赢不重要，标准还在。</li>
+<li><b>永远不用的说法：</b>“我觉得你喂得不对”“我当年怎么怎么样”“你这个人就是……”——对人不提，只对数字。</li>
+</ul>
+</div>
+    </div>
+  </section>
+
   <footer>
     <p>本页是家庭照护参考，依据剖宫产术后常规康复进程整理，不替代产科医生的个体医嘱；用药、伤口和哺乳问题以出院小结和主治医生意见为准，出现上方危险信号请直接就医。手术日 2026-11-24，今天的阶段标记会按打开页面的日期自动更新。</p>
   </footer>
@@ -450,6 +893,112 @@
     s.textContent = '手术日：11月24日';
   }
 })();
+</script>
+<script>
+/* 奶量判断器 + 喂养日志 */
+function milkJudge(){var prep=parseInt(document.getElementById('mjPrep').value,10);
+var drank=parseInt(document.getElementById('mjDrank').value,10);
+var mood=document.getElementById('mjMood').value;var streak=parseInt(document.getElementById('mjStreak').value,10);
+var out=document.getElementById('mjVerdict');
+if(isNaN(drank)){out.innerHTML='先填这顿实际喝了多少 ml。';return}
+var left=prep-drank;var v='';
+if(mood==='gassy'){v='这顿按<b>胀气</b>处理，不加量：竖抱拍嗝10分钟、飞机抱/蹬自行车排气，下一顿仍冲 <b>'+prep+'ml</b>，间隔别硬拉长。胀气时加奶只会更胀、下一轮哭得更凶。'}
+else if(mood==='refuse'){v='她已经给了停的手势，这一顿结束，剩下的 <b>'+Math.max(left,0)+'ml 倒掉</b>。下一顿仍冲 <b>'+prep+'ml</b>；如果连续3顿都剩20ml以上，再把冲调降一档到 <b>'+Math.max(prep-30,30)+'ml</b>。绝不硬喂完。'}
+else if(mood==='hungry'&&left<=5){if(streak>=3){v='<b>升档。</b>连续3顿喝光还找，下一顿冲 <b>'+(prep+30)+'ml</b>（多1平勺）。她多喝多少由她决定，喝剩照样倒掉。'}else{v='喝光还找，但才连续第 <b>'+streak+'</b> 顿，先不升档：下一顿仍冲 <b>'+prep+'ml</b>。凑满连续3顿喝光还找，判断器会让你升到 '+(prep+30)+'ml。单顿喝光可能只是这顿饿。'}}
+else if(mood==='ok'){v='正好。下一顿继续冲 <b>'+prep+'ml</b>，间隔动态2.5~3.5小时，有早饿信号就提前喂，白天别超过3小时、夜里别超过4小时。'}
+else{v='没喝光（剩 '+left+'ml），下一顿仍冲 <b>'+prep+'ml</b>，别因为这一顿少喝就降档或补喂。看一天总量和尿布，不看单顿。'}
+out.innerHTML=v}
+var MILKLS='fantuan_milk_v1';var milkLog=[];
+try{milkLog=JSON.parse(localStorage.getItem(MILKLS))||[]}catch(e){milkLog=[]}
+function lgSave(){try{localStorage.setItem(MILKLS,JSON.stringify(milkLog))}catch(e){}}
+function lgAdd(){var prep=parseInt(document.getElementById('lgPrep').value,10);
+var drank=parseInt(document.getElementById('lgDrank').value,10);
+if(isNaN(drank)){alert('先填喝了多少 ml');return}
+if(drank<0||drank>prep+30){alert('喝的量不对：不能小于0，也不能比冲的量多太多');return}
+milkLog.push({t:Date.now(),prep:prep,drank:drank});document.getElementById('lgDrank').value='';lgSave();lgRender()}
+function lgDel(i){if(confirm('删掉这条记录？删了恢复不了。')){milkLog.splice(i,1);lgSave();lgRender()}}
+function fmtDT(t){var d=new Date(t);var hh=d.getHours(),mm=d.getMinutes();
+return (d.getMonth()+1)+'-'+d.getDate()+' '+(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm}
+function lgRender(){var el=document.getElementById('lgList');if(!el)return;
+var now=new Date();var dayStart=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+var today=milkLog.filter(function(x){return x.t>=dayStart});
+var sum=today.reduce(function(a,x){return a+x.drank},0);
+document.getElementById('lgTotal').textContent=today.length?('今天已喂 '+today.length+' 顿 · 共喝 '+sum+' ml'):'今天还没记录';
+var since=document.getElementById('lgSince');
+if(milkLog.length){var last=milkLog[milkLog.length-1].t;var mins=Math.max(0,Math.round((Date.now()-last)/60000));
+since.textContent='距上次喂奶：'+(mins>=60?(Math.floor(mins/60)+'小时'+(mins%60)+'分钟'):(mins+'分钟'))+'（上次 '+fmtDT(last)+'）'}
+else{since.textContent=''}
+var rows=milkLog.map(function(x,i){return '<div class="item"><div class="flex1"><div class="item-name">'+x.drank+' ml <span class="c-small">冲 '+x.prep+'ml · 剩 '+(x.prep-x.drank)+'ml</span></div><div class="c-small">'+fmtDT(x.t)+' 记录 · 不可修改</div></div><button class="del" onclick="lgDel('+i+')">✕</button></div>'}).reverse().join('');
+el.innerHTML=rows||'<div class="c-small">还没有记录，喂完第一顿就记上。</div>';
+drawFeedChart();wtRender()}
+function setupCanvas(cv,h){var dpr=window.devicePixelRatio||1;var w=cv.clientWidth;if(!w)return null;
+cv.width=w*dpr;cv.height=h*dpr;var ctx=cv.getContext('2d');if(!ctx)return null;ctx.scale(dpr,dpr);
+return {ctx:ctx,w:w,h:h}}
+function drawFeedChart(){var cv=document.getElementById('feedChart');if(!cv)return;
+cv.style.height='215px';var box=setupCanvas(cv,215);if(!box)return;var ctx=box.ctx,W=box.w,H=box.h;
+var data=milkLog.slice(-40);var note=document.getElementById('feedChartNote');
+if(data.length<2){note.textContent='记满2顿就开始自动画线，横轴按真实时间（含分钟）排。';return}
+var maxV=90;data.forEach(function(x){if(x.prep>maxV)maxV=x.prep});
+maxV=Math.ceil(maxV/30)*30;
+var t0=data[0].t,t1=data[data.length-1].t;
+if(t1-t0<3600000){t0=t0-1800000;t1=t1+1800000}
+var padL=32,padR=10,padT=16,padB=34;var iw=W-padL-padR,ih=H-padT-padB;
+function X(t){return padL+((t-t0)/(t1-t0))*iw}
+function Y(v){return padT+ih-(v/maxV)*ih}
+ctx.strokeStyle='#E8DCCB';ctx.fillStyle='#8A7A6B';ctx.font='10px sans-serif';ctx.lineWidth=1;ctx.textAlign='left';
+for(var v=0;v<=maxV;v+=30){ctx.beginPath();ctx.moveTo(padL,Y(v));ctx.lineTo(W-padR,Y(v));ctx.stroke();ctx.fillText(v+'',6,Y(v)+3)}
+data.forEach(function(x){var cx=X(x.t);ctx.fillStyle='#EDE4D6';var top=Y(x.prep);ctx.fillRect(cx-6,top,12,(padT+ih)-top)});
+ctx.strokeStyle='#E56B8C';ctx.lineWidth=2;ctx.beginPath();
+data.forEach(function(x,i){var cx=X(x.t),cy=Y(x.drank);if(i===0)ctx.moveTo(cx,cy);else ctx.lineTo(cx,cy)});
+ctx.stroke();
+data.forEach(function(x,i){var cx=X(x.t),cy=Y(x.drank);
+ctx.fillStyle='#E56B8C';ctx.beginPath();ctx.arc(cx,cy,3.2,0,6.3);ctx.fill();
+if(data.length<=14||i===data.length-1||x.drank===maxV){ctx.fillStyle='#2B2118';ctx.font='bold 10px sans-serif';ctx.fillText(x.drank+'',Math.min(Math.max(cx-8,padL),W-30),cy-7);ctx.font='10px sans-serif'}});
+ctx.fillStyle='#8A7A6B';ctx.textAlign='center';
+var ticks=4;var seen={};
+for(var k=0;k<=ticks;k++){var tt=t0+(t1-t0)*k/ticks;var d=new Date(tt);
+var lab=(d.getMonth()+1)+'-'+d.getDate()+' '+(d.getHours()<10?'0':'')+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes();
+if(seen[lab])continue;seen[lab]=1;
+var tx=X(tt);tx=Math.min(Math.max(tx,padL+24),W-padR-24);
+ctx.fillText(lab,tx,padT+ih+16);
+var mins=Math.round((tt-t0)/60000);
+ctx.fillText(k===0?'起':('+'+mins+'分'),tx,padT+ih+28)}
+ctx.textAlign='left';
+var gapTxt='';
+if(data.length>=2){var lastGap=Math.round((data[data.length-1].t-data[data.length-2].t)/60000);
+gapTxt=' · 上两顿间隔 '+lastGap+' 分钟'}
+note.textContent='横轴＝真实时间（含分钟），共 '+data.length+' 顿 · '+fmtDT(data[0].t)+' → '+fmtDT(data[data.length-1].t)+gapTxt}
+/* 体重记录（每周一次） */
+var WTLS='fantuan_weight_v1';var wtLog=null;
+try{wtLog=JSON.parse(localStorage.getItem(WTLS))}catch(e){wtLog=null}
+if(!wtLog||!wtLog.length){wtLog=[{t:new Date('2026-11-24T11:01:00+08:00').getTime(),g:3530,birth:true},{t:new Date('2026-11-30T08:00:00+08:00').getTime(),g:3700}]}
+function wtSave(){try{localStorage.setItem(WTLS,JSON.stringify(wtLog))}catch(e){}}
+function wtAdd(){var g=parseInt(document.getElementById('wtVal').value,10);
+if(isNaN(g)||g<1500||g>9000){alert('填克数，比如 3480');return}
+wtLog.push({t:Date.now(),g:g});wtLog.sort(function(a,b){return a.t-b.t});
+document.getElementById('wtVal').value='';wtSave();wtRender()}
+function wtDel(i){if(confirm('删掉这条体重记录？')){wtLog.splice(i,1);wtSave();wtRender()}}
+function wtRender(){var el=document.getElementById('wtList');if(!el)return;
+el.innerHTML=wtLog.map(function(x,i){var d=new Date(x.t);
+return '<div class="item"><div class="flex1"><div class="item-name">'+x.g+' g <span class="c-small">'+(x.birth?'出生重':'')+'</span></div><div class="c-small">'+(d.getMonth()+1)+'-'+d.getDate()+' 记录 · 不可修改</div></div>'+(x.birth?'':'<button class="del" onclick="wtDel('+i+')">✕</button>')+'</div>'}).reverse().join('');
+drawWtChart()}
+function drawWtChart(){var cv=document.getElementById('wtChart');if(!cv)return;
+var box=setupCanvas(cv,150);if(!box)return;var ctx=box.ctx,W=box.w,H=box.h;
+if(wtLog.length<1)return;
+var gs=wtLog.map(function(x){return x.g});var mn=Math.min.apply(null,gs.concat([3530]))-150;var mx=Math.max.apply(null,gs.concat([3530]))+150;
+var padL=36,padR=8,padT=10,padB=20;var iw=W-padL-padR,ih=H-padT-padB;
+function Y(v){return padT+ih-((v-mn)/(mx-mn))*ih}
+ctx.strokeStyle='#C9BBA6';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(padL,Y(3530));ctx.lineTo(W-padR,Y(3530));ctx.stroke();ctx.setLineDash([]);
+ctx.fillStyle='#8A7A6B';ctx.font='10px sans-serif';ctx.fillText('3530',2,Y(3530)+3);
+var t0=wtLog[0].t,t1=wtLog[wtLog.length-1].t;if(t1===t0)t1=t0+86400000;
+function X(t){return padL+((t-t0)/(t1-t0))*iw}
+ctx.strokeStyle='#1E7D4F';ctx.lineWidth=2;ctx.beginPath();
+wtLog.forEach(function(x,i){if(i===0)ctx.moveTo(X(x.t),Y(x.g));else ctx.lineTo(X(x.t),Y(x.g))});
+ctx.stroke();ctx.fillStyle='#1E7D4F';
+wtLog.forEach(function(x){ctx.beginPath();ctx.arc(X(x.t),Y(x.g),3.5,0,6.3);ctx.fill();
+ctx.fillText(x.g+'',Math.min(X(x.t)-12,W-40),Y(x.g)-8)})}
+lgRender();
+
 </script>
 </body>
 </html>
